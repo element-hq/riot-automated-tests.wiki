@@ -10,3 +10,28 @@ Appium is an open source test automation framework for mobile applications. He i
 
 More informations on Appium [here](http://appium.io/introduction.html?lang=en).
 
+## Project organisation
+### What is Page Object Model (POM)
+POM is a design pattern to create object repository for UI elements.
+It allows to write more readable, maintainable and readable automated tests.  
+For each page (login page, home page, settings page for example) of the application under test, a class exists and references objects of the page (buttons, labels, textfields, checkboxes, containers, etc), and some page specific methods. Addresses of these objects are only referenced in these POM classes and test classes don't have to worry about how to accede these objects.
+
+
+#### Example in riot-automated-test:  
+_Some testcase snippet:_  
+
+		RiotRoomPageObjects roomA=new  RiotRoomPageObjects(appiumFactory.getiOsDriver1());
+		//3. User A write something in the message bar but don't sen`d it.
+		roomA.sendKeyTextView.setValue(notSentMsg);
+		roomA.getPendingCallView("Offline");
+
+... uses **sendKeyTextView** object and **getPendingCallView()** method from **RiotRoomPageObjects** POM class.
+
+_RiotRoomPageObjects POM class snippet:_  
+
+		public MobileElement hangUpCallButton;
+		@iOSFindBy(accessibility="EncryptedRoomIcon")
+		public MobileElement e2eIconImage;
+		@iOSFindBy(accessibility="GrowingTextView")
+		public MobileElement **sendKeyTextView**;
+
