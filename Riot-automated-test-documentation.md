@@ -38,3 +38,4 @@ Example in riot-automated-test:
 		public MobileElement sendKeyTextView;
 
 ### File tree
+[[/images/riot-automated-test_file_tree.jpeg|FILE TREE]]
