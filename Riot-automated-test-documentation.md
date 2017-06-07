@@ -50,7 +50,7 @@ Example in riot-automated-test:
 In this example `groups={"1driver_android","1checkuser"}`, "1driver_android" will call a **setup** method located in RiotParentTest which has the `@BeforeGroups(groups="1driver_android")` annotation. This method will start an Appium Android driver.  
 Then, after **all the tests** wearing the "1driver_android" key are executed, a teardown function in RiotParentTest with the `@AfterGroups(groups={"2drivers_android","1driver_android","1driver_ios","2drivers_ios"})` annotation will kill the driver(s).  
 The "priority=0" is used to prioritise test cases execution.
-- _**(6)**_ Call a method from **utility.HttpsRequestsToMatrix** function. The method in this example create a room with a user A and invite user B, using requests to the homeserver. This method is used to **set up** the test case, and avoid to create the room using the application under test, which requires time, an allow to focus only on the core of the test.
+- _**(6)**_ Call a method from **utility.HttpsRequestsToMatrix** function. The method in this example creates a room with a user A and invites user B, using requests to the homeserver. This method is used to **set up** the test case, and avoid to create the room using the application under test, which requires time, an allow to focus only on the core of the test.
 - _**(7)**_ Instantiate a POM class, RiotHomePageTabObjects. An android Appium driver (from the **appiumFactory** singleton class) is passed to the POM constructor class. This driver is directly linked to the device under test.
 - _**(8)**_ Assertion, with the **Assert** object from TestNG. Validates the test subject.
 - _**(9)**_ Method used by the test to quickly set up the test. See _**(6)**_.
