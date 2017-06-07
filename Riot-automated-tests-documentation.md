@@ -100,6 +100,15 @@ Launch Appium inspector or google UIAutomatorViewer.
 UIAutomatorViewer:
 [[/images/google_uiautomator.png|UIAutomatorViewer]]
 
+Relations between @AndroidFindBy from POM classes and properties showed by Inspector:
+
+
+@AndroidFindBy(method) | Property showed by Inspector | Example
+--- | --- | ---
+`id` | resource-id | @AndroidFindBy(id="im.vector.alpha:id/circular_room_view")
+`xpath` | hierarchy + properties | @AndroidFindBy(xpath="//android.widget.RelativeLayout[@resource-id='im.vector.alpha:id/circular_room_view']")
+`className` | class | @AndroidFindBy(className="android.widget.RelativeLayout")
+
 ***
 
 #### - iOS
