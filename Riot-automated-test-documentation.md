@@ -39,3 +39,7 @@ Example in riot-automated-test:
 
 ### File tree
 [[/images/riot-automated-test_file_tree_larger.001.jpeg|FILE TREE]]
+
+### Test class anatomy
+[[/images/test_class_anatomy_with_annotations_cropped.jpeg|FILE TREE]]
+
