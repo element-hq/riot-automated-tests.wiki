@@ -45,7 +45,7 @@ Example in riot-automated-test:
 ***
 
 ### What's inside a test class
-[[/images/test_class_anatomy_with_annotations_cropped.jpeg|FILE TREE]]
+[[/images/test_class_anatomy_with_annotations_cropped.jpeg|TEST CLASS ANATOMY]]
 - _**(1)**_ Use the ScreenshotUtility interface. Mandatory to use the automatic screenshots functionality.
 - _**(2)**_ Each test class extends the RiotParentTest. This class contains set up and tear down function allowing to start or stop the Appium drivers. To use this functions it's mandatory to use the TestNG @Test annotation using the "groups="" " formula _**(5)**_.
 - _**(3)**_ Variables shared between tests and set up/tear down functions. In our configuration, we try to have dedicated riot users for each theme. Since our test classes are dedicated to a theme, the same user(s) are used for each test case of the test class.  Note that riotUserADisplayName and riotUserBDisplayName are used by the checkIfUserLogged function _**(12)**_.
@@ -54,10 +54,53 @@ Example in riot-automated-test:
 In this example `groups={"1driver_android","1checkuser"}`, "1driver_android" will call a **setup** method located in RiotParentTest which has the `@BeforeGroups(groups="1driver_android")` annotation. This method will start an Appium Android driver.  
 Then, after **all the tests** wearing the "1driver_android" key are executed, a teardown function in RiotParentTest with the `@AfterGroups(groups={"2drivers_android","1driver_android","1driver_ios","2drivers_ios"})` annotation will kill the driver(s).  
 The "priority=0" is used to prioritise test cases execution.
-- _**(6)**_ Call a method from **utility.HttpsRequestsToMatrix** function. The method in this example creates a room with a user A and invites user B, using requests to the homeserver. This method is used to **set up** the test case, and avoid to create the room using the application under test, which requires time, an allow to focus only on the core of the test.
+- _**(6)**_ Call a method from **utility.HttpsRequestsToMatrix** class. The method in this example creates a room with a user A and invites user B, using requests to the homeserver. This method is used to **set up** the test case, and avoid to create the room using the application under test, which requires time, an allow to focus only on the core of the test.
 - _**(7)**_ Instantiate a POM class, RiotHomePageTabObjects. An android Appium driver (from the **appiumFactory** singleton class) is passed to the POM constructor class. This driver is directly linked to the device under test.
 - _**(8)**_ Assertion, with the **Assert** object from TestNG. Validates the test subject.
 - _**(9)**_ Method used by the test to quickly set up the test. See _**(6)**_.
 - _**(10)**_ This method is executed after each test, thanks to the @AfterMethod TestNG annotation. According to the test name, it will execute the right tear down function.
 - _**(11)**_ Test case tear down function, cleans the test datas created by set up function _**(6)**_.
 - _**(12)**_ This method is very important to secure the test execution flow. It will make sure that the right user is logged on the right homeserver.
+
+## 3. Create / maintain tests
+### Update objects repository
+Since we are using the Page Object Model design pattern, editing POM classes is necessary to add references to new objects from Riot GUI, or editing / deleting them.
+**Objects from the GUI** are referenced as **MobileElement** in POM classes.  
+Example:
+
+	/*
+	 * TOP BAR : contains back button, and confirm button
+	 */
+	@AndroidFindBy(id="im.vector.alpha:id/action_bar")
+	public MobileElement actionBarView;
+	@AndroidFindBy(xpath="//android.widget.ImageButton[@content-desc='Navigate up']")
+	public MobileElement backButton;
+
+- **@AndroidFindBy** is the mechanism used to locate the element. For iOS, we use **@iOSFindBy**.
+- **id** is the method used to locate the element. More used in Android than iOS. It's the id of the element.
+More methods are available:
+  * accessibility: refers to the accessibility id on iOS elements.
+  * classname: name of the class
+  * [xpath](https://www.w3schools.com/xml/xpath_intro.asp): path to the objects through the GUI hierarchy. Jokers can be used to bypass elements. Very powerfull but very slow on iOS.
+  * and 2 more: UIAutomator (deprecated since new iOS automation framework) and tagName.
+
+Adding a new element in a POM class consists in adding a new MobileElement as showed above.  
+Note that it's possible to directly fetch a list of MobileElements, example:
+
+	@iOSFindBy(accessibility="InviteRecentTableViewCell")
+	public List<MobileElement> invitationCells;
+
+-> Fetch all the elements whose accessibility id is InviteRecentTableViewCell.
+
+### How to inspect UI elements from application under test:
+Before adding new objects in POM classes, an inspector can be used to take cognisance of objects properties.  
+Note that if you have access to the application under test source code, inspector is not always mandatory. You can set properties or guess it without using inspector.
+#### - Android
+Launch Appium inspector or google UIAutomatorViewer.  
+UIAutomatorViewer:
+[[/images/google_uiautomator.png|UIAutomatorViewer]]
+#### - iOS
+Launch Appium inspector or Appium iOS inspector (used in browser).  
+Appium iOS Inspector: [download](https://github.com/mykola-mokhnach/Appium-iOS-Inspector).  
+Used only while an iOS test is launched. Tip: set a breakpoint in the testcase, launch the test in debug mode, and double clic on iOS Inspector.html.
+[[/images/ios_appium_inspector.png|Appium iOS Inspector]]
