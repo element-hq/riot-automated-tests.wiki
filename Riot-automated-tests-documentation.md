@@ -37,8 +37,12 @@ Example in riot-automated-test:
 		@iOSFindBy(accessibility="GrowingTextView")
 		public MobileElement sendKeyTextView;
 
+***
+
 ### Project file tree
 [[/images/riot-automated-test_file_tree_larger.001.jpeg|FILE TREE]]
+
+***
 
 ### What's inside a test class
 [[/images/test_class_anatomy_with_annotations_cropped.jpeg|FILE TREE]]
