@@ -99,6 +99,9 @@ Note that if you have access to the application under test source code, inspecto
 Launch Appium inspector or google UIAutomatorViewer.  
 UIAutomatorViewer:
 [[/images/google_uiautomator.png|UIAutomatorViewer]]
+
+***
+
 #### - iOS
 Launch Appium inspector or Appium iOS inspector (used in browser).  
 Appium iOS Inspector: [download](https://github.com/mykola-mokhnach/Appium-iOS-Inspector).  
