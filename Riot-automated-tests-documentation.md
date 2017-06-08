@@ -102,7 +102,6 @@ UIAutomatorViewer:
 
 Relations between @AndroidFindBy from POM classes and properties showed by Inspector:
 
-
 @AndroidFindBy(method) | Property showed by Inspector | Example
 --- | --- | ---
 `id` | resource-id | @AndroidFindBy(id="im.vector.alpha:id/circular_room_view")
@@ -116,3 +115,11 @@ Launch Appium inspector or Appium iOS inspector (used in browser).
 Appium iOS Inspector: [download](https://github.com/mykola-mokhnach/Appium-iOS-Inspector).  
 Used only while an iOS test is launched. Tip: set a breakpoint in the testcase, launch the test in debug mode, and double clic on iOS Inspector.html.
 [[/images/ios_appium_inspector.png|Appium iOS Inspector]]
+
+Relations between @iOSFindBy from POM classes and properties showed by Inspector:
+
+@iOSFindBy(method) | Property showed by Inspector | Example
+--- | --- | ---
+`accessibility` | Accessibility Id | @iOSFindBy(accessibility="ContactsTableVCTableView")
+`xpath` | hierarchy + properties | @iOSFindBy(xpath="//XCUIElementTypeCell[last()]")
+`className` | Type | @iOSFindBy(className="XCUIElementTypeCell")
