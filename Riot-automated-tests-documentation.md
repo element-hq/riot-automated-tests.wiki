@@ -124,6 +124,32 @@ Relations between @iOSFindBy from POM classes and properties showed by Inspector
 `xpath` | hierarchy + properties | @iOSFindBy(xpath="//XCUIElementTypeCell[last()]")
 `className` | Type | @iOSFindBy(className="XCUIElementTypeCell")
 
+### Use multiple devices in one test
+Some tests need more than one device to be executed on, for example if you want to test a call between 2 devices or if you want to test the typing indicator on the room page.  
+It means that during the execution, the test will switch between appium drivers (linked to real devices) and will perform actions and verification on them. 
+One instance of a test can use several devices, from 1 to 4. This project can handle 2 ios devices and 2 android devices, thanks to the **utility/AppiumFactory** class.  
+One appium driver is linked to one appium server, because an appium server can handle only one appium driver.  
+Note that for the moment it's not possible to perform **parallel execution** on a set of devices.
+
+#### How to switch between devices:  
+When instantiating a _POM_ class you have to specify which driver from the AppiumFactory class you want to use, example:  
+
+`RiotIncomingCallPageObjects incomingCallDevice2= new RiotIncomingCallPageObjects(appiumFactory.getAndroidDriver2());`
+
+In this example, the second android driver is used, so all the actions linked to this POM class (RiotIncomingCallPageObjects) will be played on the second android device. By playing actions on a POM class linked to an other driver, you will be able to switch between devices.
+
+Don't forget to set the appropriate group following the set of devices needed in the test, because the appium drivers and appium drivers are instanciated in setUp methods from RiotParentTest class.  
+Example:  
+`@Test(groups={"2drivers_android","2checkuser"}, description="call from device 1 answered by device 2")`
+
+The "2drivers_android" group will start 2 appiums servers and 2 android drivers.
+
+#### How to link your real devices with the drivers:
+To be able to choose which real device will be attached to a driver in the test, you can configure the **config/device.yaml** file.  
+The udid is the most important parameter because it identifies the device.  
+
+[[/images/devices yaml.png|Appium iOS Inspector]]
+
 ## 4. Tests execution and tests reports
 ### Execute tests via your IDE
 You can execute your tests via your IDE, Eclipse for example, using the TestNG plug-in.
