@@ -160,3 +160,20 @@ This method use maven to execute tests in command line. There are [multiple ways
 It will generate html reports, see [here](https://github.com/vector-im/riot-automated-tests/issues/6).
 
 [[/images/maven surefire reports.png|Maven Surefire Report Example]]
+
+## 5. Tweaks
+
+In the **config/config.yaml** file it's possible to configure things such as choosing the use of a custom home server or the handle mode of appium's servers.  
+### Configure the starting appium server mode:
+Change the value of **starting_server_mode** to chose the mode of execution.  
+- Choose 0 if you want to start appium's servers manually and be able to see the logs on terminal windows.
+- Choose 1 or 2 if you want the tests to handle the servers. 2 is the best
+
+### Configure the ios development team
+Change the value of **development_team** and **code_sign_identity** to set what team will be use to start the ios application under test.
+
+### Configure the use of a custom home server
+- Change the value of **homeserver** to set the name of your custom home server.
+- Change the value of **homeserverlocal** to true or false if you want your test to connect to a custom home server or not.
+- Change **homeserverlocal** to true or false if your homeserver has the same IP address of your appium server.
+- Change **homeserver_address** and **homeserver_port** to make sure will connect to your custom home server.
