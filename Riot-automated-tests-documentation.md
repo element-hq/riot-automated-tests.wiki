@@ -172,7 +172,7 @@ Change the value of **starting_server_mode** to chose the mode of execution.
 ### Configure the ios development team
 Change the value of **development_team** and **code_sign_identity** to set what team will be use to start the ios application under test.
 
-### Configure the use of a custom home server
+### Configure the use of a synapse home server
 - Change the value of **homeserver** to set the name of your custom home server.
 - Change the value of **homeserverlocal** to true or false if you want your test to connect to a custom home server or not.
 - Change **homeserverlocal** to true or false if your homeserver has the same IP address of your appium server.
