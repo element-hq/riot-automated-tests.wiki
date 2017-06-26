@@ -123,3 +123,14 @@ Relations between @iOSFindBy from POM classes and properties showed by Inspector
 `accessibility` | Accessibility Id | @iOSFindBy(accessibility="ContactsTableVCTableView")
 `xpath` | hierarchy + properties | @iOSFindBy(xpath="//XCUIElementTypeCell[last()]")
 `className` | Type | @iOSFindBy(className="XCUIElementTypeCell")
+
+## 4. Tests execution and tests reports
+### Execute tests via your IDE
+You can execute your tests via your IDE, Eclipse for example, using the TestNG plug-in.
+You can either execute the all test class or each test individually, by right clicking on the test class or test method, selecting "Run AS" -> "TestNG Test".
+### Execute tests via maven-surefire-plugin (suitable to continuous integration)
+This method use maven to execute tests in command line. There are [multiple ways to do it](https://github.com/vector-im/riot-automated-tests/issues/5).
+
+It will generate html reports, see [here](https://github.com/vector-im/riot-automated-tests/issues/6).
+
+[[/images/maven surefire reports.png|Maven Surefire Report Example]]
