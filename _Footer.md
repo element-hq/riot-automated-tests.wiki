@@ -1,3 +1,4 @@
+[Home](https://github.com/vector-im/riot-automated-tests/wiki)
 * [1. How does appium work ?](https://github.com/vector-im/riot-automated-tests/wiki/1.-How-does-appium-work-%3F)
 * [2. Project organisation](https://github.com/vector-im/riot-automated-tests/wiki/2.-Project-organisation)
 * [3. Create maintain tests](https://github.com/vector-im/riot-automated-tests/wiki/3.-Create---maintain-tests)
